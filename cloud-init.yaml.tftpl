@@ -1,0 +1,50 @@
+#cloud-config
+package_update: true
+package_upgrade: false
+packages:
+  - nginx
+
+write_files:
+  - path: /var/www/html/index.html
+    permissions: "0644"
+    content: |
+      <!doctype html>
+      <html lang="en">
+      <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>${name}</title>
+        <style>
+          body { font-family: system-ui, sans-serif; margin: 3rem; line-height: 1.5; }
+          code { background: #f2f4f7; padding: .15rem .35rem; border-radius: .25rem; }
+        </style>
+      </head>
+      <body>
+        <h1>${name}</h1>
+        <p>Private VM behind Yandex API Gateway.</p>
+        <p>Health endpoint: <code>/healthz</code></p>
+      </body>
+      </html>
+  - path: /etc/nginx/sites-available/default
+    permissions: "0644"
+    content: |
+      server {
+        listen ${api_backend_port} default_server;
+        listen [::]:${api_backend_port} default_server;
+
+        root /var/www/html;
+        index index.html;
+
+        location = /healthz {
+          add_header Content-Type text/plain;
+          return 200 "ok\n";
+        }
+
+        location / {
+          try_files $uri $uri/ =404;
+        }
+      }
+
+runcmd:
+  - systemctl enable nginx
+  - systemctl restart nginx

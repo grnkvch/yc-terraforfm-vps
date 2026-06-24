@@ -1,0 +1,18 @@
+# Opinionated defaults live in variables.tf. Copy this file only when you need overrides.
+
+name = "yc-vps"
+
+# platform_id       = "standard-v4a"
+# vm_cores          = 2
+# vm_memory_gb      = 8
+# vm_core_fraction  = 100
+# boot_disk_size_gb = 20
+# boot_disk_type    = "network-ssd"
+
+# api_backend_port = 8080
+
+# SSH is enabled by default. make up reads ~/.ssh/id_ed25519.pub unless you set:
+# ssh_public_key = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAA..."
+
+# Restrict SSH ingress to your current public IP for production use.
+# ssh_cidr_blocks = ["203.0.113.10/32"]
